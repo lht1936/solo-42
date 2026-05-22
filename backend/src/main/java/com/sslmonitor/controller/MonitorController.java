@@ -3,7 +3,6 @@ package com.sslmonitor.controller;
 import com.sslmonitor.dto.CertificateInfo;
 import com.sslmonitor.entity.MonitoredDomain;
 import com.sslmonitor.service.MonitorService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,11 +11,14 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/monitor")
-@RequiredArgsConstructor
 @CrossOrigin(origins = "http://localhost:5173")
 public class MonitorController {
 
     private final MonitorService monitorService;
+
+    public MonitorController(MonitorService monitorService) {
+        this.monitorService = monitorService;
+    }
 
     @GetMapping
     public ResponseEntity<List<MonitoredDomain>> getAllMonitoredDomains() {

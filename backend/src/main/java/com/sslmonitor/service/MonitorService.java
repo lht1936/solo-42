@@ -3,7 +3,6 @@ package com.sslmonitor.service;
 import com.sslmonitor.dto.CertificateInfo;
 import com.sslmonitor.entity.MonitoredDomain;
 import com.sslmonitor.repository.MonitoredDomainRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -13,7 +12,6 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-@RequiredArgsConstructor
 public class MonitorService {
 
     private final MonitoredDomainRepository monitoredDomainRepository;
@@ -22,6 +20,14 @@ public class MonitorService {
 
     @Value("${monitor.days.before.expiry:30}")
     private int defaultDaysBeforeAlert;
+
+    public MonitorService(MonitoredDomainRepository monitoredDomainRepository,
+                          SslCertificateService sslCertificateService,
+                          EmailService emailService) {
+        this.monitoredDomainRepository = monitoredDomainRepository;
+        this.sslCertificateService = sslCertificateService;
+        this.emailService = emailService;
+    }
 
     public List<MonitoredDomain> getAllMonitoredDomains() {
         return monitoredDomainRepository.findAll();
